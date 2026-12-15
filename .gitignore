@@ -1,0 +1,47 @@
+# Dependencies (keep oh-package-lock.json5)
+node_modules/
+oh_modules/
+
+# DevEco Studio and Hvigor generated files
+.idea/
+.hvigor/
+.appanalyzer/
+.preview/
+.test/
+.cxx/
+build/
+*.iml
+/.clangd
+/.clang-format
+/.clang-tidy
+
+# Local machine and environment settings
+local.properties
+/.mcp.json
+.env
+.env.*
+!.env.example
+!.env.template
+
+# Local signing keys and HarmonyOS provisioning profiles
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+*.csr
+*.cer
+*.p7b
+
+# Exported HarmonyOS packages
+*.hap
+*.hsp
+*.app
+
+# Logs, editor backups and OS metadata
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
