@@ -19,7 +19,7 @@ struct Index {
   @Builder
   destination(name: string) {
     if (name === 'SENSE') {
-      SensePage()
+      SensePage({ active: this.active })
     } else if (name === 'TRANSFER' || name === 'CONNECT') {
       SharePage({ connect: name === 'CONNECT', active: this.active })
     } else if (name === 'COLLECTION') {
@@ -27,7 +27,7 @@ struct Index {
     } else {
       NavDestination() {
         Text('暂无接收内容，请返回首页。').fontColor(Theme.muted)
-      }.title('接收内容').backgroundColor(Theme.paper)
+      }.title('接收内容').linearGradient(Theme.sky)
     }
   }
 
@@ -59,13 +59,13 @@ struct Index {
           name === 'SENSE' ? '#346FE7' : '#7556DE', 1]] })
         Column({ space: 3 }) {
           Text(title).fontSize(18).fontWeight(FontWeight.Medium).fontColor(Theme.ink)
-          Text(name).fontSize(11).letterSpacing(1.6).fontColor(Theme.muted)
+          Text(name === 'SENSE' ? '换手时，光球跟着移动' : '本机模拟 · MOCK').fontSize(13).fontColor(Theme.muted)
         }.alignItems(HorizontalAlign.Start).layoutWeight(1)
         Column().width(9).height(9).rotate({ angle: 45 })
           .border({ width: { top: 1.7, right: 1.7 }, color: Theme.muted })
       }.width('100%').padding({ left: 20, right: 20, top: 15, bottom: 15 })
     }
-    .borderRadius(24).width('100%').attributeModifier(this.surface)
+    .borderRadius(24).width('100%').backgroundColor(Theme.glass).attributeModifier(this.surface)
     .onClick(() => { this.paths.pushPathByName(name, null) })
   }
 
@@ -76,7 +76,7 @@ struct Index {
           Row() {
             Text('HARMONY').letterSpacing(3).fontSize(16).fontWeight(FontWeight.Bold).fontColor(Theme.ink)
             Blank()
-            Button('我的收藏').attributeModifier(this.surface).fontColor(Theme.ink).fontSize(15).height(44)
+            Button('我的收藏').backgroundColor(Theme.glass).attributeModifier(this.surface).fontColor(Theme.ink).fontSize(15).height(44)
               .onClick(() => { this.paths.pushPathByName('COLLECTION', null) })
           }.width('100%')
           Stack() {
@@ -84,17 +84,16 @@ struct Index {
             if (this.home && this.active) {
               FloatingOrb({ floating: true })
             }
-          }.height(244).width('100%')
+          }.height(244).width('100%').hitTestBehavior(HitTestMode.None)
           Text('交互之间').fontSize(34).letterSpacing(4).fontWeight(FontWeight.Medium).fontColor(Theme.ink)
-          Text('A New Dimension of Interaction').fontSize(14).fontColor(Theme.muted).margin({ bottom: 14 })
+          Text('让设备之间，产生新的可能。').fontSize(14).fontColor(Theme.muted).margin({ bottom: 14 })
           this.moduleCard('SENSE', '智感握姿', Theme.ice)
           this.moduleCard('TRANSFER', '隔空传送', Theme.violet)
           this.moduleCard('CONNECT', '碰一碰分享', '#65DDD1')
-          Text('单机模拟 · MOCK　设备能力未检测').fontSize(13).fontColor(Theme.muted).margin({ top: 8 })
         }.width('100%').constraintSize({ maxWidth: 520 }).padding(Theme.inset)
       }.height('100%').width('100%')
-      .linearGradient(Theme.sky)
     }
+    .linearGradient(Theme.sky)
     .mode(NavigationMode.Stack)
     .hideTitleBar(true)
     .navDestination(this.destination)

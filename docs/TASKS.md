@@ -218,3 +218,9 @@ UI；不支持或未授权时不会崩溃，也不会伪造真实状态。
 - [~] 首页使用原生沉浸材质，光球、环境光和轨道由 ArkUI 绘制。握姿改变光源位置，传送显示聚光与拖尾，双球融合后展开收藏卡。收藏列表显示对应光球。
 - 参考 [华为沉浸光感设计](https://developer.huawei.com/consumer/cn/doc/design-guides/immersivelight-0000002612101053/) 与 [uiMaterial API](https://developer.huawei.com/consumer/en/doc/doccenter-references/api/arkts-apis-uimaterial/)。SDK 26.0.1.130，uiMaterial 与 systemMaterial 从 API 26.0.0 提供。延迟加载并检查版本、isImmersiveMaterialSupported() 和 getMaterialInfo().state，禁用、不支持或调用异常时使用半透明背景与 clickEffect。无需权限、监听或后台任务。
 - 构建通过，单测 3/3（未覆盖渲染）。待开发签名后在 API 26 手机检查按压形变、文字可读性、拖尾和连续融合，另需检查 API 24 降级与后台返回。模拟器显示不能替代真机材质验收。
+
+## 2026-12-15 真机验收
+
+- SDK 26、最低 API 24。按[华为握持手感知指南](https://developer.huawei.com/consumer/cn/doc/harmonyos-Guides/motion-guidelines/)和本地 SDK 声明接入 Multimodal Awareness Kit 的 motion.on/off('holdingHandChanged')，API 20 起可用。DETECT_GESTURE 为 system_grant，仅前台主动开始时订阅。201、801 和服务错误分别处理。
+- API 26 真机已观察到未握持、左手、右手、双手。切换 MOCK 后重新开始、退后台再返回已验证。模拟器支持未核验，不用于真实事件验收。未知状态、不支持设备、拒权及 API 24 待验证。
+- UI 检查覆盖首页、握姿、传送、碰一碰和收藏。修复默认蓝底、标题栏配色、握姿按钮位移及收藏点击区域，统一分享模拟标识。两种分享仍为本机模拟。

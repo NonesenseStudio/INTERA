@@ -24,6 +24,7 @@ local.properties
 !.env.template
 
 # Local signing keys and HarmonyOS provisioning profiles
+/.sign/
 *.p12
 *.pfx
 *.jks

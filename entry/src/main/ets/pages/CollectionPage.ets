@@ -54,7 +54,7 @@ export struct CollectionPage {
                     Text(row.content.title).fontSize(19).fontColor(Theme.ink)
                     Text((row.source === 'CONNECT' ? '碰一碰分享' : '隔空传送') + ' · ' + row.mode)
                       .fontColor(Theme.blue)
-                    Text(new Date(row.createdAt).toLocaleString()).fontColor(Theme.muted).fontSize(13)
+                    Text(new Date(row.createdAt).toLocaleString('zh-CN')).fontColor(Theme.muted).fontSize(13)
                   }.layoutWeight(1).alignItems(HorizontalAlign.Start)
                 }.width('100%').padding(18).border({ width: 1, color: Color.White })
                 .backgroundColor(Theme.glass).borderRadius(Theme.inset)
@@ -63,7 +63,7 @@ export struct CollectionPage {
           }.layoutWeight(1).width('100%')
         }
       }.width('100%').height('100%').justifyContent(FlexAlign.Center)
-      .linearGradient(Theme.sky).padding(Theme.inset)
-    }.title('我的收藏')
+      .padding(Theme.inset)
+    }.linearGradient(Theme.sky).title('我的收藏')
   }
 }

@@ -127,7 +127,7 @@ export struct SharePage {
     NavDestination() {
       Scroll() {
         Column({ space: 20 }) {
-          Text('单机模拟 · MOCK').fontColor(Theme.blue).fontSize(14).fontWeight(FontWeight.Medium)
+          Text('本机模拟 · MOCK').fontColor(Theme.blue).fontSize(14).fontWeight(FontWeight.Medium)
           Stack() {
             LightStage({ energy: this.running(), tint: this.connect || this.choice === 1 ? Theme.violet : Theme.ice })
             if (this.connect) {
@@ -135,7 +135,7 @@ export struct SharePage {
             } else {
               this.transfer()
             }
-          }.width('100%').height(296)
+          }.width('100%').height(296).hitTestBehavior(HitTestMode.None)
           if (!this.connect) {
             Row({ space: 10 }) {
               ForEach(ORBS, (item: Collectible, index: number) => {
@@ -166,8 +166,8 @@ export struct SharePage {
               }
             })
         }.width('100%').constraintSize({ maxWidth: 520 }).padding(Theme.inset)
-      }.width('100%').height('100%').linearGradient(Theme.sky)
-    }.title(this.connect ? '碰一碰分享' : '隔空传送')
+      }.width('100%').height('100%')
+    }.linearGradient(Theme.sky).title(this.connect ? '碰一碰分享' : '隔空传送')
     .onWillHide(() => { this.cancel() })
   }
 }
